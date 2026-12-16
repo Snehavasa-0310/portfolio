@@ -1,6 +1,6 @@
 import { Band, Stack } from "@/components/Band";
 import { Bullet } from "@/components/Bullet";
-import { SystemMap } from "@/components/SystemMap";
+import { ProjectStory } from "@/components/ProjectStory";
 import { education, jobs, lines, person, projects, repos, skills } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 
@@ -90,9 +90,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="gutter pt-4 pb-10">
-        <SystemMap />
-      </div>
+      <ProjectStory />
     </section>
   );
 }

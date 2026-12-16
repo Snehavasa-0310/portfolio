@@ -1,7 +1,7 @@
 import type { LineId } from "@/data/portfolio";
 
 // Fixed shades: these bands look the same in light and dark, with readable text.
-const fields: Record<LineId, { background: string; color: string }> = {
+export const fields: Record<LineId, { background: string; color: string }> = {
   F: { background: "#d2311a", color: "#fff" },
   E: { background: "#0a5bd3", color: "#fff" },
   M: { background: "#7427b8", color: "#fff" },

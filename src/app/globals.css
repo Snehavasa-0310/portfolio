@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Line colors are the site's identity: one per system on the map. */
+/* Line colors are the site's identity: one per project. */
 :root {
   color-scheme: light dark;
   --paper: #ffffff;

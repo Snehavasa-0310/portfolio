@@ -10,7 +10,8 @@ npm run build   # production build
 
 ## Updating content
 
-- All text, figures, links and the map itself: `src/data/portfolio.ts`
+- All text, figures and links, including the four-step project stories: `src/data/portfolio.ts`
+- The story illustrations: `src/components/scenes.tsx`
 - Resume download: replace `public/Sneha-Vasa-Resume.pdf`
 - Colors: the variables at the top of `src/app/globals.css`, and the band colors in `src/components/Band.tsx`
 

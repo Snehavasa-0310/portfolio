@@ -4,7 +4,7 @@ export const person = {
   name: "Sneha Vasa",
   role: "Backend software engineer",
   intro:
-    "I build secure, scalable APIs and microservices in Node.js, TypeScript and Python. Below is a map of the systems I've built, and where they connect.",
+    "I build secure, scalable APIs and microservices in Node.js, TypeScript and Python. Pick a project below to see how it works in four pictures.",
   location: "Bensalem, PA",
   status: "U.S. Green Card holder",
   email: "snehavasa.in@gmail.com",
@@ -14,17 +14,9 @@ export const person = {
 };
 
 export type LineId = "F" | "E" | "M" | "S" | "H";
-export type HubId = "access" | "retrieval" | "approval";
-type Point = [x: number, y: number];
 
-export type Stop = {
-  name: string;
-  note: string;
-  at: Point;
-  /** Where the label sits relative to the station. Hubs carry their own label. */
-  label?: "above" | "below" | "right";
-  hub?: HubId;
-};
+/** One illustrated step. Pictures live in src/components/scenes.tsx, in the same order. */
+export type Step = { title: string; text: string };
 
 export type Line = {
   id: LineId;
@@ -32,125 +24,42 @@ export type Line = {
   summary: string;
   /** Section further down the page with the full story. */
   href: string;
-  /** Route corners in map units (viewBox 1240 x 560). */
-  route: Point[];
-  nameAt: Point;
-  stops: Stop[];
+  /** The whole project in one sentence. */
+  headline: string;
+  steps: [Step, Step, Step, Step];
 };
 
 export const lines: Line[] = [
   {
     id: "F",
     name: "FlowDesk",
-    summary: "Multi-tenant approvals platform",
+    summary: "Approvals platform",
     href: "#flowdesk",
-    nameAt: [16, 182],
-    route: [
-      [34, 214],
-      [1075, 214],
-    ],
-    stops: [
+    headline: "FlowDesk gets company requests approved 40% faster.",
+    steps: [
+      { title: "A request comes in", text: "18 companies send requests through one platform." },
+      { title: "Access is checked", text: "Each company sees only its own data." },
       {
-        name: "Request in",
-        at: [105, 214],
-        label: "below",
-        note: "A request enters the workflow platform, used by 18 companies.",
+        title: "It finds the approver",
+        text: "Routed automatically, and escalated if it runs late.",
       },
-      {
-        name: "Node.js API",
-        at: [300, 214],
-        label: "below",
-        note: "A REST backend that responds in 280 ms at p95, with 99.5% uptime.",
-      },
-      {
-        name: "Access control",
-        at: [530, 214],
-        hub: "access",
-        note: "Role-based access control decides who can see and act on each request.",
-      },
-      {
-        name: "Tenant isolation",
-        at: [665, 214],
-        label: "above",
-        note: "Each company's data stays separate. An external security review found 0 critical issues.",
-      },
-      {
-        name: "Background jobs",
-        at: [805, 214],
-        label: "above",
-        note: "More than 150K jobs a month, with a 99.5% success rate.",
-      },
-      {
-        name: "Routing and SLAs",
-        at: [949, 214],
-        label: "above",
-        note: "Automated routing, escalations and SLAs cut approval time by 40%.",
-      },
-      {
-        name: "Human approval",
-        at: [1075, 214],
-        hub: "approval",
-        note: "The request reaches its approver already routed, with an SLA attached.",
-      },
+      { title: "Approved", text: "On a service with 99.5% uptime and 280 ms responses." },
     ],
   },
   {
     id: "E",
     name: "EvitalRx",
-    summary: "National health-ID integrations",
+    summary: "Digital health IDs",
     href: "#evitalrx",
-    nameAt: [16, 48],
-    route: [
-      [34, 80],
-      [390, 80],
-      [500, 190],
-      [560, 190],
-      [670, 80],
-      [1115, 80],
-    ],
-    stops: [
+    headline: "EvitalRx registers patients for a digital health ID in 60% less time.",
+    steps: [
+      { title: "Patient scans a QR", text: "A fast-track flow starts the registration." },
       {
-        name: "QR check-in",
-        at: [105, 80],
-        label: "below",
-        note: "A QR fast-track flow cut patient registration time by 60%.",
+        title: "Identity is verified",
+        text: "By Aadhaar one-time password, with biometric enrollment.",
       },
-      {
-        name: "API gateway",
-        at: [222, 80],
-        label: "below",
-        note: "API gateway integration in front of the healthcare services.",
-      },
-      {
-        name: "Aadhaar OTP",
-        at: [340, 80],
-        label: "below",
-        note: "Patients verify their identity by one-time password, with biometric enrollment supported.",
-      },
-      {
-        name: "Access control",
-        at: [530, 190],
-        hub: "access",
-        note: "JWT authentication for the health-ID workflows.",
-      },
-      {
-        name: "ABHA ID",
-        at: [745, 80],
-        label: "below",
-        note: "The patient's national health account (ABHA) is created.",
-      },
-      {
-        name: "Encrypted exchange",
-        at: [920, 80],
-        label: "below",
-        note: "Health data moves between systems under AES encryption.",
-      },
-      {
-        name: "HIP/HIU network",
-        at: [1115, 80],
-        label: "below",
-        note: "Records pass between the providers that hold them (HIPs) and the users that request them (HIUs).",
-      },
+      { title: "Health ID is created", text: "An ABHA account on India's digital health network." },
+      { title: "Records move safely", text: "AES-encrypted between health systems." },
     ],
   },
   {
@@ -158,160 +67,50 @@ export const lines: Line[] = [
     name: "MediAssist",
     summary: "Clinical document Q&A",
     href: "#mediassist",
-    nameAt: [16, 368],
-    route: [
-      [34, 400],
-      [338, 400],
-      [500, 238],
-      [560, 238],
-      [702, 380],
-      [1115, 380],
-    ],
-    stops: [
+    headline: "MediAssist answers clinical questions and shows its sources.",
+    steps: [
       {
-        name: "Upload",
-        at: [105, 400],
-        label: "below",
-        note: "Clinics add discharge summaries, lab reports and drug guidelines as PDF or DOCX.",
+        title: "Clinics upload files",
+        text: "Lab reports, discharge summaries and drug guidelines.",
       },
+      { title: "AI indexes them", text: "Split into chunks and stored as searchable vectors." },
       {
-        name: "Ingestion queue",
-        at: [205, 400],
-        label: "above",
-        note: "Celery and Redis process each file in the background.",
+        title: "Search finds the proof",
+        text: "By keyword and by meaning, within that clinic only.",
       },
-      {
-        name: "Chunk and embed",
-        at: [314, 400],
-        label: "below",
-        note: "Semantic chunking, with embeddings stored in pgvector.",
-      },
-      {
-        name: "Access control",
-        at: [530, 238],
-        hub: "access",
-        note: "Per-clinic access rules apply to every retrieval query.",
-      },
-      {
-        name: "Retrieval",
-        at: [770, 380],
-        hub: "retrieval",
-        note: "Hybrid search combines BM25 keyword matching with vectors.",
-      },
-      {
-        name: "Re-rank",
-        at: [960, 380],
-        label: "below",
-        note: "Tuning re-ranking and chunking raised RAGAS faithfulness from 0.71 to 0.89.",
-      },
-      {
-        name: "Cited answer",
-        at: [1115, 380],
-        label: "below",
-        note: "The clinic gets an answer with citations to its source documents.",
-      },
+      { title: "Answer with sources", text: "Faithfulness score raised from 0.71 to 0.89." },
     ],
   },
   {
     id: "S",
     name: "AI Support Desk",
-    summary: "Agentic ticket assistant",
+    summary: "Ticket assistant",
     href: "#support-desk",
-    nameAt: [16, 474],
-    route: [
-      [34, 506],
-      [582, 506],
-      [684, 404],
-      [830, 404],
-      [996, 238],
-      [1190, 238],
-    ],
-    stops: [
+    headline: "AI Support Desk drafts the reply, and a person approves it.",
+    steps: [
+      { title: "A ticket arrives", text: "A customer asks for help." },
       {
-        name: "New ticket",
-        at: [105, 506],
-        label: "below",
-        note: "A customer ticket lands in the Django helpdesk.",
+        title: "The agent looks it up",
+        text: "It checks similar tickets, articles and order status.",
       },
-      {
-        name: "Agent triage",
-        at: [340, 506],
-        label: "below",
-        note: "A LangGraph agent classifies the ticket.",
-      },
-      {
-        name: "Retrieval",
-        at: [770, 404],
-        hub: "retrieval",
-        note: "RAG finds similar resolved tickets and knowledge-base articles.",
-      },
-      {
-        name: "MCP tools",
-        at: [912, 322],
-        label: "right",
-        note: "Ticket lookup, order status and escalation run as tool calls through an MCP server.",
-      },
-      {
-        name: "Human approval",
-        at: [1075, 238],
-        hub: "approval",
-        note: "Nothing customer-facing happens until a person approves it.",
-      },
-      {
-        name: "Reply sent",
-        at: [1190, 238],
-        label: "above",
-        note: "The approved, cited reply goes to the customer.",
-      },
+      { title: "A person approves", text: "Nothing reaches the customer without a human yes." },
+      { title: "The reply goes out", text: "With its sources cited." },
     ],
   },
   {
     id: "H",
     name: "Activity Recognition",
-    summary: "Motion-sensor classifier",
+    summary: "Motion classifier",
     href: "#activity-recognition",
-    nameAt: [672, 474],
-    route: [
-      [690, 506],
-      [1170, 506],
-    ],
-    stops: [
-      {
-        name: "Phone sensors",
-        at: [768, 506],
-        label: "below",
-        note: "Accelerometer and gyroscope data covering 12 activities and transitions.",
-      },
-      {
-        name: "Sliding windows",
-        at: [905, 506],
-        label: "below",
-        note: "Sliding-window preprocessing turns raw signal into training samples.",
-      },
-      {
-        name: "Random Forest",
-        at: [1043, 506],
-        label: "below",
-        note: "The trained model reaches 94% accuracy.",
-      },
-      {
-        name: "Dashboard",
-        at: [1170, 506],
-        label: "below",
-        note: "Predictions are served through Streamlit.",
-      },
+    headline: "Activity Recognition tells how someone is moving from their phone.",
+    steps: [
+      { title: "A phone senses motion", text: "Using its accelerometer and gyroscope." },
+      { title: "The signal is sliced", text: "A sliding window cuts it into samples." },
+      { title: "The model votes", text: "A Random Forest combines many decision trees." },
+      { title: "Movement is named", text: "94% accuracy on 12 activities and transitions." },
     ],
   },
 ];
-
-export const hubs: Record<
-  HubId,
-  { name: string; x: number; y1: number; y2: number; labelY: number; lines: LineId[] }
-> = {
-  access: { name: "Access control", x: 530, y1: 190, y2: 238, labelY: 308, lines: ["F", "E", "M"] },
-  retrieval: { name: "Retrieval", x: 770, y1: 380, y2: 404, labelY: 440, lines: ["M", "S"] },
-  approval: { name: "Human approval", x: 1075, y1: 214, y2: 238, labelY: 274, lines: ["F", "S"] },
-};
 
 export const jobs = [
   {
