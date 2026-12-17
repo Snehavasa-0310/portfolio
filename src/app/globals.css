@@ -1,77 +1,261 @@
 @import "tailwindcss";
 
-/* Line colors are the site's identity: one per project. */
+/* Dark by default: navy, with a glow that runs from blue to red. Light uses the same glow, paler. */
 :root {
-  color-scheme: light dark;
-  --paper: #ffffff;
-  --ink: #111214;
-  --muted: #55585f;
-  --rule: #d9dadd;
-  --f: #d2311a;
-  --e: #0a5bd3;
-  --m: #7427b8;
-  --s: #f5b800;
-  --h: #6a6d75;
+  color-scheme: dark;
+  --paper: #11192c;
+  --soft: #182240;
+  --ink: #ffffff;
+  --muted: #b9c2d6;
+  --rule: #33405f;
+  --link: #7fb0ff;
+  --glow-blue: #2f6fe0;
+  --glow-red: #cf3f45;
+  --icon: #4f94ff;
+  --shade: rgb(0 0 0 / 0.25);
+  --card-from: #172a52;
+  --card-to: #281f38;
+  --edge-from: #3f7fe8;
+  --edge-to: #c9474f;
+  --band: #15264b, #1f1f3a 55%, #2a1b2f;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121315;
-    --ink: #f4f4f2;
-    --muted: #a9acb3;
-    --rule: #36383d;
-    --f: #f0492f;
-    --e: #3a82f5;
-    --m: #9d5be0;
-    --s: #ffc526;
-    --h: #8a8d95;
-  }
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f8faff;
+  --soft: #edf2fc;
+  --ink: #131c33;
+  --muted: #4b5670;
+  --rule: #cdd6e8;
+  --link: #1b5ccb;
+  --icon: #2f6fe0;
+  --shade: rgb(30 50 100 / 0.16);
+  --card-from: #eaf1ff;
+  --card-to: #fdf0f1;
+  --edge-from: #8db4f5;
+  --edge-to: #eba3a8;
+  --band: #dfeaff, #f0ebfb 55%, #ffe9ea;
 }
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-soft: var(--soft);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-rule: var(--rule);
-  --color-sign: #111214;
-  --font-sans: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-link: var(--link);
+  --color-icon: var(--icon);
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-title), "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 3.25rem;
   }
   body {
     background: var(--paper);
     color: var(--ink);
-    font-size: 1.0625rem;
-    line-height: 1.5;
+    font-size: 1rem;
+    line-height: 1.55;
     overflow-x: clip;
   }
   h1,
   h2,
   h3 {
+    font-family: var(--font-heading);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
     text-wrap: balance;
   }
   p,
-  li {
+  li,
+  dt {
     text-wrap: pretty;
   }
+  .text-center p {
+    text-wrap: balance;
+  }
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 3px solid var(--link);
     outline-offset: 3px;
   }
 }
 
 @utility gutter {
   width: 100%;
-  max-width: 82rem;
+  max-width: 76rem;
   margin-inline: auto;
-  padding-inline: max(1rem, 4vw);
+  padding-inline: max(1.25rem, 4vw);
+}
+
+@utility title-xl {
+  font-size: clamp(1.875rem, 3.8vw, 2.875rem);
+}
+
+@utility tile {
+  border-radius: 1rem;
+  overflow: clip;
+}
+
+/* A panel with a thin border that fades from blue to red. */
+@utility glow-card {
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(100deg, var(--card-from), var(--card-to)) padding-box,
+    linear-gradient(100deg, var(--edge-from), var(--edge-to)) border-box;
+}
+
+/* The same border around a single flat color. */
+@utility glow-panel {
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(var(--soft), var(--soft)) padding-box,
+    linear-gradient(100deg, var(--edge-from), var(--edge-to)) border-box;
+}
+
+/* Full-width section in the glow colors. */
+@utility glow-band {
+  background: linear-gradient(100deg, var(--band));
+}
+
+@utility glow-button {
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(100deg, var(--glow-blue), var(--glow-red));
+}
+
+/*
+ * One color per project, used wherever that project appears.
+ * accent: fills under white text. accent-text: the same color, readable on the page background.
+ */
+[data-project="F"] {
+  --accent: #2f6fe0;
+  --accent-text: #86b4ff;
+  --accent-mid: #86b4ff;
+  --accent-soft: #dce9ff;
+  --from: #2b4c8f;
+  --to: #1b3063;
+}
+[data-project="E"] {
+  --accent: #0d7d8e;
+  --accent-text: #63d0df;
+  --accent-mid: #63d0df;
+  --accent-soft: #d3f1f5;
+  --from: #1d5867;
+  --to: #143947;
+}
+[data-project="M"] {
+  --accent: #6c59d6;
+  --accent-text: #b6a9ff;
+  --accent-mid: #b6a9ff;
+  --accent-soft: #e7e3ff;
+  --from: #463b88;
+  --to: #2c265b;
+}
+[data-project="S"] {
+  --accent: #bf4f1e;
+  --accent-text: #ffa97f;
+  --accent-mid: #ffa97f;
+  --accent-soft: #ffe6da;
+  --from: #7a3f2c;
+  --to: #4b2823;
+}
+[data-project="H"] {
+  --accent: #c83a63;
+  --accent-text: #ff9bb5;
+  --accent-mid: #ff9bb5;
+  --accent-soft: #ffe0e8;
+  --from: #7c2f4c;
+  --to: #4c2038;
+}
+
+[data-theme="light"] [data-project="F"] {
+  --accent-text: #1d55bd;
+  --accent-mid: #4583ec;
+  --from: #cbdeff;
+  --to: #e4eeff;
+}
+[data-theme="light"] [data-project="E"] {
+  --accent-text: #0a6372;
+  --accent-mid: #1f9db0;
+  --from: #c3e9ee;
+  --to: #e0f5f7;
+}
+[data-theme="light"] [data-project="M"] {
+  --accent-text: #523fbd;
+  --accent-mid: #8674e6;
+  --from: #dbd5ff;
+  --to: #eeebff;
+}
+[data-theme="light"] [data-project="S"] {
+  --accent-text: #9c3d13;
+  --accent-mid: #e07a48;
+  --from: #ffd9c6;
+  --to: #ffede4;
+}
+[data-theme="light"] [data-project="H"] {
+  --accent-text: #ab2a50;
+  --accent-mid: #e2688a;
+  --from: #ffd0dc;
+  --to: #ffe8ee;
+}
+
+/* 3D lean toward the mouse, with a soft light that follows it. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    position: relative;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
+  .tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    background: radial-gradient(
+      22rem circle at var(--gx, 50%) var(--gy, 50%),
+      rgb(255 255 255 / 0.13),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.25s;
+    pointer-events: none;
+  }
+  .tilt:hover::after {
+    opacity: 1;
+  }
+}
+
+/* The page behind an open search stays put. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.search::backdrop {
+  background: rgb(8 12 24 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Sections ease in as they scroll into view. Browsers without support just show them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+    transform: perspective(1200px) rotateX(9deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,7 +268,7 @@
 }
 
 @media print {
-  .no-print {
-    display: none;
+  .rise {
+    animation: none;
   }
 }

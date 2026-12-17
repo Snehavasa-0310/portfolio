@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Montserrat, Nunito } from "next/font/google";
 import { person } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
+import { barColor, themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
+const body = Montserrat({ variable: "--font-body", subsets: ["latin"] });
+const heading = Nunito({ variable: "--font-title", subsets: ["latin"] });
 
 const title = `${person.name}, ${person.role.toLowerCase()}`;
 const description =
@@ -20,12 +22,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111214",
+  themeColor: barColor.dark,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${body.variable} ${heading.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

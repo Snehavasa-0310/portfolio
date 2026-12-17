@@ -42,3 +42,7 @@ next-env.d.ts
 
 # original resume (the site serves public/Sneha-Vasa-Resume.pdf)
 /Sneha_Vasa_Resume_*.pdf
+
+# design references, not part of the site
+/Screenshot*
+/LinkedIn-Profile.txt

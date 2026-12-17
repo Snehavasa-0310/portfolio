@@ -3,8 +3,9 @@
 export const person = {
   name: "Sneha Vasa",
   role: "Backend software engineer",
-  intro:
-    "I build secure, scalable APIs and microservices in Node.js, TypeScript and Python. Pick a project below to see how it works in four pictures.",
+  headline: "I build systems people can rely on.",
+  summary:
+    "I'm a backend engineer with more than 2 years of experience in secure, scalable APIs. I built the backend of a workflow platform used by 18 companies, connected healthcare software to India's national health network, and create AI tools that show their sources.",
   location: "Bensalem, PA",
   status: "U.S. Green Card holder",
   email: "snehavasa.in@gmail.com",
@@ -15,99 +16,276 @@ export const person = {
 
 export type LineId = "F" | "E" | "M" | "S" | "H";
 
-/** One illustrated step. Pictures live in src/components/scenes.tsx, in the same order. */
-export type Step = { title: string; text: string };
+/** The things a recruiter looks for first. */
+export const facts = [
+  { label: "Experience", value: "2+ years in backend engineering" },
+  { label: "Main skills", value: "Node.js, TypeScript, Python, PostgreSQL, AWS" },
+  { label: "Education", value: "M.Tech in Software Systems" },
+  { label: "Location", value: person.location },
+  { label: "Work authorization", value: `${person.status}, no visa sponsorship needed` },
+];
 
+/** The opening project cards: name, what it is, what was done, and one result. */
+export const highlights: {
+  line: LineId;
+  href: string;
+  name: string;
+  kind: string;
+  text: string;
+  tech: string;
+  figure: string;
+  label: string;
+  /** Which step picture to show, counted from 0. */
+  picture: number;
+}[] = [
+  {
+    line: "F",
+    href: "#flowdesk",
+    name: "FlowDesk",
+    kind: "Approval workflow system",
+    text: "I built the backend that sends each work request to the right approver, at 18 companies.",
+    tech: "Node.js",
+    figure: "40%",
+    label: "faster approvals",
+    picture: 4,
+  },
+  {
+    line: "E",
+    href: "#evitalrx",
+    name: "EvitalRx",
+    kind: "Digital health ID integration",
+    text: "I connected a healthcare platform to India's national health network, with patient data encrypted.",
+    tech: "Node.js, Express.js",
+    figure: "60%",
+    label: "less time to register a patient",
+    picture: 3,
+  },
+  {
+    line: "M",
+    href: "#mediassist",
+    name: "MediAssist",
+    kind: "AI assistant for clinics",
+    text: "I built an assistant that answers questions from medical files and cites its sources.",
+    tech: "Django, LangChain, pgvector",
+    figure: "0.89",
+    label: "out of 1 for staying true to the source, up from 0.71",
+    picture: 5,
+  },
+];
+
+/** One step of a flow. Its picture lives in src/components/pictures.tsx, in the same order. */
+export type Step = {
+  title: string;
+  text: string;
+  /** One or two words on the arrow that leads to the next step. */
+  then?: string;
+};
+
+/**
+ * The project flows are for visitors with no technical background, so keep them in
+ * everyday words. Technical detail belongs in `jobs` and `projects` below.
+ */
 export type Line = {
   id: LineId;
   name: string;
-  summary: string;
-  /** Section further down the page with the full story. */
+  /** Section further down the page with the technical story. */
   href: string;
   /** The whole project in one sentence. */
   headline: string;
-  steps: [Step, Step, Step, Step];
+  /** A familiar comparison. Completes the sentence "Think of it like ..." */
+  like: string;
+  steps: [Step, Step, Step, Step, Step, Step];
 };
 
 export const lines: Line[] = [
   {
     id: "F",
     name: "FlowDesk",
-    summary: "Approvals platform",
     href: "#flowdesk",
-    headline: "FlowDesk gets company requests approved 40% faster.",
+    headline: "FlowDesk helps companies approve requests 40% faster.",
+    like: "asking your manager for something, without having to chase them for an answer.",
     steps: [
-      { title: "A request comes in", text: "18 companies send requests through one platform." },
-      { title: "Access is checked", text: "Each company sees only its own data." },
+      {
+        title: "Someone asks",
+        text: "A person fills in a short request and sends it.",
+        then: "sent in",
+      },
+      {
+        title: "Access is checked",
+        text: "The system confirms what each person may do. Companies can't see each other's data.",
+        then: "allowed",
+      },
       {
         title: "It finds the approver",
-        text: "Routed automatically, and escalated if it runs late.",
+        text: "Set rules pick the right person, so nobody has to work out who to ask.",
+        then: "assigned",
       },
-      { title: "Approved", text: "On a service with 99.5% uptime and 280 ms responses." },
+      {
+        title: "A clock starts",
+        text: "Every request has a time limit. If it runs out, the request moves up to someone else.",
+        then: "on time",
+      },
+      {
+        title: "The approver decides",
+        text: "They look at the request, then approve or decline it.",
+        then: "approved",
+      },
+      {
+        title: "The rest is automatic",
+        text: "The system finishes the job. It runs over 150,000 background tasks a month.",
+      },
     ],
   },
   {
     id: "E",
     name: "EvitalRx",
-    summary: "Digital health IDs",
     href: "#evitalrx",
-    headline: "EvitalRx registers patients for a digital health ID in 60% less time.",
+    headline: "EvitalRx signs patients up for a health ID in 60% less time.",
+    like: "one membership card for all your health records.",
     steps: [
-      { title: "Patient scans a QR", text: "A fast-track flow starts the registration." },
       {
-        title: "Identity is verified",
-        text: "By Aadhaar one-time password, with biometric enrollment.",
+        title: "Scan a code",
+        text: "Registration starts with a QR code, which makes it much faster.",
+        then: "started",
       },
-      { title: "Health ID is created", text: "An ABHA account on India's digital health network." },
-      { title: "Records move safely", text: "AES-encrypted between health systems." },
+      {
+        title: "Enter a one-time code",
+        text: "A short code confirms the patient against Aadhaar, India's national ID.",
+        then: "matched",
+      },
+      {
+        title: "Add a biometric",
+        text: "A biometric scan ties the account to the right person.",
+        then: "verified",
+      },
+      {
+        title: "Get a health ID",
+        text: "The patient receives one digital ID, called ABHA, for their health records.",
+        then: "ready",
+      },
+      {
+        title: "Records are locked",
+        text: "Health data is scrambled before it leaves, so outsiders can't read it.",
+        then: "sent",
+      },
+      {
+        title: "Care teams can share",
+        text: "Hospitals and health apps exchange records across the national network.",
+      },
     ],
   },
   {
     id: "M",
     name: "MediAssist",
-    summary: "Clinical document Q&A",
     href: "#mediassist",
-    headline: "MediAssist answers clinical questions and shows its sources.",
+    headline: "MediAssist answers questions about medical files and shows where it looked.",
+    like: "a librarian who has read every file and can point to the exact page.",
     steps: [
       {
-        title: "Clinics upload files",
-        text: "Lab reports, discharge summaries and drug guidelines.",
+        title: "Add the files",
+        text: "A clinic uploads lab reports, discharge summaries and drug guidelines.",
+        then: "uploaded",
       },
-      { title: "AI indexes them", text: "Split into chunks and stored as searchable vectors." },
       {
-        title: "Search finds the proof",
-        text: "By keyword and by meaning, within that clinic only.",
+        title: "Files are read",
+        text: "Each one is processed in the background, so nobody has to sit and wait.",
+        then: "read",
       },
-      { title: "Answer with sources", text: "Faithfulness score raised from 0.71 to 0.89." },
+      {
+        title: "Text is organized",
+        text: "Long documents are cut into short passages and grouped by meaning.",
+        then: "ready",
+      },
+      {
+        title: "Someone asks",
+        text: "They type a question the way they would ask a colleague.",
+        then: "searched",
+      },
+      {
+        title: "Best passages rise",
+        text: "It matches words and meaning, then ranks the results. Only that clinic's files are used.",
+        then: "written up",
+      },
+      {
+        title: "Answer with sources",
+        text: "Every answer lists the documents it came from, so it can be checked.",
+      },
     ],
   },
   {
     id: "S",
     name: "AI Support Desk",
-    summary: "Ticket assistant",
     href: "#support-desk",
-    headline: "AI Support Desk drafts the reply, and a person approves it.",
+    headline: "AI Support Desk writes the reply, and a person checks it.",
+    like: "an assistant who drafts your emails but never sends one without asking.",
     steps: [
-      { title: "A ticket arrives", text: "A customer asks for help." },
       {
-        title: "The agent looks it up",
-        text: "It checks similar tickets, articles and order status.",
+        title: "A customer asks",
+        text: "Their question arrives at the help desk as a ticket.",
+        then: "received",
       },
-      { title: "A person approves", text: "Nothing reaches the customer without a human yes." },
-      { title: "The reply goes out", text: "With its sources cited." },
+      {
+        title: "The ticket is sorted",
+        text: "The assistant works out what kind of problem it is.",
+        then: "sorted",
+      },
+      {
+        title: "It studies past answers",
+        text: "It finds similar solved tickets and helpful articles.",
+        then: "found",
+      },
+      {
+        title: "It checks the order",
+        text: "It looks up the order status, and can pass the ticket to a person if needed.",
+        then: "drafted",
+      },
+      {
+        title: "A person approves",
+        text: "Someone reads the draft first. Nothing is sent without their yes.",
+        then: "approved",
+      },
+      {
+        title: "The customer gets a reply",
+        text: "The answer is clear, checked, and says where it came from.",
+      },
     ],
   },
   {
     id: "H",
     name: "Activity Recognition",
-    summary: "Motion classifier",
     href: "#activity-recognition",
-    headline: "Activity Recognition tells how someone is moving from their phone.",
+    headline: "Activity Recognition can tell how you're moving from your phone.",
+    like: "a fitness tracker that knows what you're doing, not only how much you move.",
     steps: [
-      { title: "A phone senses motion", text: "Using its accelerometer and gyroscope." },
-      { title: "The signal is sliced", text: "A sliding window cuts it into samples." },
-      { title: "The model votes", text: "A Random Forest combines many decision trees." },
-      { title: "Movement is named", text: "94% accuracy on 12 activities and transitions." },
+      {
+        title: "Your phone feels it",
+        text: "Two built-in sensors notice every shake and turn.",
+        then: "recorded",
+      },
+      {
+        title: "Movement becomes lines",
+        text: "Each direction of movement is drawn as a wave over time.",
+        then: "sliced",
+      },
+      {
+        title: "Waves are cut up",
+        text: "A window slides along and takes one short piece at a time.",
+        then: "measured",
+      },
+      {
+        title: "Each piece is described",
+        text: "A few numbers sum up how strong and how fast the movement was.",
+        then: "compared",
+      },
+      {
+        title: "The computer votes",
+        text: "Many small decision trees each make a guess, and the top guess wins.",
+        then: "counted",
+      },
+      {
+        title: "Movement gets a name",
+        text: "It is right 94% of the time, across 12 activities and changes between them.",
+      },
     ],
   },
 ];
@@ -117,10 +295,11 @@ export const jobs = [
     id: "flowdesk",
     line: "F" as LineId,
     title: "FlowDesk",
+    headline: "The backend behind approvals at 18 companies.",
     role: "Backend Developer, Scriptics.ai",
     place: "Ahmedabad, India",
     dates: "Jan 2025 – Feb 2026",
-    lead: "I designed and built the Node.js REST backend for a multi-tenant workflow platform used by 18 companies.",
+    lead: "I designed and built the Node.js REST backend for this multi-tenant workflow platform.",
     figures: [
       { value: "40%", label: "less time to approve a request" },
       { value: "280 ms", label: "p95 response time, at 99.5% uptime" },
@@ -138,6 +317,7 @@ export const jobs = [
     id: "evitalrx",
     line: "E" as LineId,
     title: "EvitalRx",
+    headline: "Connecting patients to India's digital health network.",
     role: "Backend Developer, Evital",
     place: "Ahmedabad, India",
     dates: "Jan 2024 – Dec 2024",
@@ -160,6 +340,7 @@ export const projects = {
   mediassist: {
     line: "M" as LineId,
     title: "MediAssist",
+    headline: "Answers you can check.",
     lead: "Clinics upload discharge summaries, lab reports and drug guidelines, then ask questions in plain language. Every answer cites its sources.",
     points: [
       "Retrieval uses semantic chunking, pgvector embeddings and hybrid BM25 + vector search with re-ranking.",
@@ -179,6 +360,7 @@ export const projects = {
   supportDesk: {
     line: "S" as LineId,
     title: "AI Support Desk",
+    headline: "An AI agent, with a person in charge.",
     lead: "A helpdesk where a LangGraph agent classifies each ticket, finds similar resolved ones, and drafts a cited reply. A person approves it before the customer sees anything.",
     points: [
       "Ticket lookup, order status and escalation are tool calls on the Django ORM, served through an MCP server.",
@@ -188,7 +370,8 @@ export const projects = {
   activity: {
     line: "H" as LineId,
     title: "Human Activity & Transition Recognition",
-    lead: "I built a smartphone accelerometer and gyroscope dataset of 12 activities and transitions, then trained a Random Forest that classifies them with 94% accuracy.",
+    headline: "Twelve movements. 94% accuracy.",
+    lead: "I built a smartphone accelerometer and gyroscope dataset of 12 activities and transitions, then trained a Random Forest to tell them apart.",
     points: ["Sliding-window preprocessing feeds the model, and a Streamlit dashboard serves it."],
     stack: ["Python", "Scikit-learn", "Streamlit", "Pandas", "NumPy"],
     repo: "https://github.com/Snehavasa-0310/Human--Transition-Activity-Recognition",
@@ -228,67 +411,84 @@ export const repos = [
   },
 ];
 
-/** `on` marks the systems above where the skill was used. */
-export const skills: { group: string; items: { name: string; on?: LineId[] }[] }[] = [
+/** Skill cards. `icon` is a key in `skillIcons`, in src/components/icons.ts. */
+export const skills = [
   {
-    group: "Backend",
-    items: [
-      { name: "Node.js", on: ["F", "E"] },
-      { name: "Express.js", on: ["E"] },
-      { name: "Django", on: ["M", "S"] },
-      { name: "REST APIs", on: ["F", "E", "M"] },
-      { name: "Microservices", on: ["E"] },
-      { name: "API Gateway", on: ["E"] },
-      { name: "Webhooks" },
-    ],
+    icon: "node",
+    name: "Node.js",
+    text: "REST APIs and background jobs for a platform used by 18 companies.",
   },
   {
-    group: "Languages",
-    items: [
-      { name: "TypeScript" },
-      { name: "JavaScript" },
-      { name: "Python", on: ["M", "S", "H"] },
-      { name: "SQL" },
-      { name: "Java" },
-      { name: "C++" },
-    ],
+    icon: "typescript",
+    name: "TypeScript",
+    text: "Typed code that is easier to read, test and change safely.",
   },
   {
-    group: "Databases and cloud",
-    items: [
-      { name: "PostgreSQL", on: ["M"] },
-      { name: "SQL Server" },
-      { name: "MongoDB" },
-      { name: "AWS (EC2, S3)" },
-      { name: "CI/CD", on: ["F"] },
-      { name: "Git" },
-    ],
+    icon: "python",
+    name: "Python",
+    text: "Backend services, AI pipelines and machine learning models.",
   },
   {
-    group: "AI, ML and data",
-    items: [
-      { name: "LLMs", on: ["M", "S"] },
-      { name: "RAG", on: ["M", "S"] },
-      { name: "Pandas", on: ["H"] },
-      { name: "PySpark" },
-      { name: "OpenCV" },
-      { name: "YOLO" },
-    ],
+    icon: "express",
+    name: "Express.js",
+    text: "Third-party integrations for healthcare services across India.",
+  },
+  { icon: "django", name: "Django", text: "The framework behind MediAssist and AI Support Desk." },
+  {
+    icon: "postgres",
+    name: "PostgreSQL",
+    text: "Relational data, plus search by meaning with pgvector.",
   },
   {
-    group: "Frontend",
-    items: [{ name: "React" }, { name: "HTML5" }, { name: "CSS3" }, { name: "Bootstrap" }],
+    icon: "mongodb",
+    name: "MongoDB",
+    text: "Document storage for data that doesn't fit neat tables.",
+  },
+  { icon: "aws", name: "AWS", text: "Running services on EC2 and storing files in S3." },
+  {
+    icon: "ai",
+    name: "LLMs & RAG",
+    text: "Assistants that answer from real documents and cite them.",
   },
   {
-    group: "Practices and analytics",
-    items: [
-      { name: "Agile/Scrum", on: ["E"] },
-      { name: "SDLC" },
-      { name: "System Design" },
-      { name: "Power BI" },
-      { name: "Tableau" },
-    ],
+    icon: "security",
+    name: "API security",
+    text: "Role-based access, JWT sign-in and AES encryption.",
   },
+  {
+    icon: "cicd",
+    name: "CI/CD & Git",
+    text: "Automated releases, cut from 3 hours to 15 minutes.",
+  },
+  {
+    icon: "react",
+    name: "React",
+    text: "Component-based interfaces, as in my TalentSearch project.",
+  },
+] as const;
+
+export const moreSkills = [
+  "JavaScript",
+  "SQL",
+  "Java",
+  "C++",
+  "HTML5",
+  "CSS3",
+  "Bootstrap",
+  "REST APIs",
+  "Microservices",
+  "API Gateway",
+  "Webhooks",
+  "SQL Server",
+  "Pandas",
+  "PySpark",
+  "OpenCV",
+  "YOLO",
+  "Power BI",
+  "Tableau",
+  "Agile/Scrum",
+  "SDLC",
+  "System Design",
 ];
 
 export const education = [
