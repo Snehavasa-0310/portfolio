@@ -31,7 +31,11 @@ const jobWords = (line: string) => {
   return job ? [job.lead, ...job.points, ...job.figures.map((f) => f.label)].join(" ") : "";
 };
 
-const { mediassist, supportDesk, activity } = projects;
+const projectWords = (line: string) => {
+  const project = Object.values(projects).find((p) => p.line === line);
+  const extra = line === "M" ? "AI LLM RAG Python" : line === "S" ? "LLM RAG Python" : "";
+  return project ? [project.lead, ...project.points, ...project.stack, extra].join(" ") : "";
+};
 
 export const entries: Entry[] = [
   ...highlights.map((h) => ({
@@ -39,26 +43,15 @@ export const entries: Entry[] = [
     title: h.name,
     text: h.kind,
     href: h.href,
-    words: [
-      h.text,
-      h.tech,
-      flowWords(h.line),
-      jobWords(h.line),
-      ...(h.line === mediassist.line
-        ? ["AI LLM RAG Python", mediassist.lead, ...mediassist.points, ...mediassist.stack]
-        : []),
-    ].join(" "),
+    words: [h.text, h.tech, flowWords(h.line), jobWords(h.line), projectWords(h.line)].join(" "),
   })),
-  ...[
-    { id: "support-desk", p: supportDesk, text: "AI agent for customer support" },
-    { id: "activity-recognition", p: activity, text: "Machine learning on phone sensor data" },
-  ].map(({ id, p, text }) => ({
+  {
     group: "Projects",
-    title: p.title,
-    text,
-    href: `#${id}`,
-    words: [p.lead, ...p.points, ...p.stack, flowWords(p.line)].join(" "),
-  })),
+    title: projects.activity.title,
+    text: "Machine learning on phone sensor data",
+    href: "#activity-recognition",
+    words: [projectWords(projects.activity.line), flowWords(projects.activity.line)].join(" "),
+  },
   ...jobs.map((j) => ({
     group: "Experience",
     title: j.role,
@@ -116,7 +109,7 @@ const sections: Entry[] = [
 ].map(([title, text, href]) => ({ group: "Go to", title, text, href }));
 
 export const suggestions: Entry[] = [
-  ...entries.filter((e) => e.group === "Projects").slice(0, 3),
+  ...entries.filter((e) => e.group === "Projects").slice(0, 4),
   ...sections,
   ...entries.filter((e) => e.group === "Links").slice(0, 2),
 ];

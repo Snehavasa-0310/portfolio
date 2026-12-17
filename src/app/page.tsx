@@ -163,15 +163,16 @@ function Hero() {
   );
 }
 
-/** For a recruiter in a hurry: three projects, each with a result, then the basics. */
+/** For a recruiter in a hurry: four projects, each with a result, then the basics. */
 function Highlights() {
   return (
     <>
       <h2 className="mt-14 text-[1.75rem] sm:text-4xl lg:mt-12">Projects I&apos;ve implemented</h2>
       <p className="mt-2 text-muted">
-        Three systems I worked on, with the result of each. Select one to see how it was built.
+        Four systems I built or worked on, with the result of each. Select one to see how it was
+        built.
       </p>
-      <ul className="mt-7 grid gap-4 md:grid-cols-3 lg:gap-5">
+      <ul className="mt-7 grid gap-4 md:grid-cols-2 lg:gap-5">
         {highlights.map((h) => {
           const Picture = pictures[h.line][h.picture];
           return (
@@ -181,19 +182,22 @@ function Highlights() {
                   href={h.href}
                   className="tile group flex h-full flex-col bg-linear-to-b from-(--from) to-(--to)"
                 >
-                  <div className="px-6 pt-6 lg:px-7 lg:pt-7">
-                    <h3 className="text-2xl sm:text-[1.75rem]">{h.name}</h3>
-                    <p className="mt-0.5 font-semibold text-(--accent-text)">{h.kind}</p>
-                    <p className="mt-3 text-[0.9375rem] leading-snug">{h.text}</p>
-                    <p className="mt-3 text-sm text-(--accent-text)">Built with {h.tech}</p>
+                  {/* Text beside the picture on large screens, above it on small ones. */}
+                  <div className="flex flex-1 flex-col lg:flex-row lg:items-start">
+                    <div className="px-6 pt-6 lg:w-1/2 lg:py-7 lg:pr-0 lg:pl-7">
+                      <h3 className="text-2xl sm:text-[1.75rem]">{h.name}</h3>
+                      <p className="mt-0.5 font-semibold text-(--accent-text)">{h.kind}</p>
+                      <p className="mt-3 text-[0.9375rem] leading-snug">{h.text}</p>
+                      <p className="mt-3 text-sm text-(--accent-text)">Built with {h.tech}</p>
+                    </div>
+                    <svg
+                      viewBox="0 0 320 240"
+                      aria-hidden
+                      className="mt-auto block h-auto w-full font-heading lg:my-auto lg:w-1/2"
+                    >
+                      <Picture />
+                    </svg>
                   </div>
-                  <svg
-                    viewBox="0 0 320 240"
-                    aria-hidden
-                    className="mt-auto block h-auto w-full font-heading"
-                  >
-                    <Picture />
-                  </svg>
                   <p className="flex min-h-22 items-center gap-3.5 bg-(--accent) px-6 py-4 text-white lg:px-7">
                     <span className="text-4xl leading-none font-heading font-extrabold tracking-[-0.02em]">
                       {h.figure}

@@ -71,6 +71,17 @@ export const highlights: {
     label: "out of 1 for staying true to the source, up from 0.71",
     picture: 5,
   },
+  {
+    line: "S",
+    href: "#support-desk",
+    name: "AI Support Desk",
+    kind: "AI agent for customer support",
+    text: "I built a helpdesk where AI sorts each ticket, finds similar solved ones and drafts a reply.",
+    tech: "Django, LangGraph, MCP",
+    figure: "Every",
+    label: "reply is approved by a person before the customer sees it",
+    picture: 4,
+  },
 ];
 
 /** One step of a flow. Its picture lives in src/components/pictures.tsx, in the same order. */
